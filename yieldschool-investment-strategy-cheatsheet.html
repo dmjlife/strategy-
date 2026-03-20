@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YieldSchool — Investment Strategy Cheatsheet</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0e1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: #0f1424;
+      border: 1px solid #1e2a45;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #0d1f3c 0%, #0a1628 50%, #0d1f3c 100%);
+      border-bottom: 2px solid #1a6b3a;
+      padding: 28px 32px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .header-left h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .header-left h1 span {
+      color: #22c55e;
+    }
+
+    .header-left p {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #94a3b8;
+      text-align: right;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .tagline strong {
+      color: #22c55e;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: #1e2a45;
+    }
+
+    .grid-wide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #1e2a45;
+    }
+
+    .grid-full {
+      background: #1e2a45;
+    }
+
+    .card {
+      background: #0f1424;
+      padding: 20px 22px;
+    }
+
+    .card h2 {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #22c55e;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card h2 .icon {
+      font-size: 14px;
+    }
+
+    /* ── Pillars ── */
+    .pillar {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .pillar:last-child { margin-bottom: 0; }
+
+    .pillar-num {
+      width: 26px;
+      height: 26px;
+      background: #1a6b3a;
+      color: #22c55e;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-body strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pillar-body p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* ── Yield table ── */
+    .yield-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e2a45;
+      font-size: 12.5px;
+    }
+
+    .yield-row:last-child { border-bottom: none; }
+
+    .yield-row .label { color: #94a3b8; }
+
+    .yield-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+
+    .badge-green  { background: #14532d; color: #4ade80; }
+    .badge-yellow { background: #422006; color: #fbbf24; }
+    .badge-blue   { background: #0c2547; color: #60a5fa; }
+
+    /* ── Steps ── */
+    .step {
+      display: flex;
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+
+    .step:last-child { margin-bottom: 0; }
+
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #22c55e;
+      color: #22c55e;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text strong {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .step-text p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* ── Tags / chips ── */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: #162032;
+      color: #7dd3fc;
+      border: 1px solid #1e3a5f;
+    }
+
+    /* ── Portfolio bar ── */
+    .alloc-bar {
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .alloc-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .seg-blue   { background: #1d4ed8; color: #bfdbfe; }
+    .seg-green  { background: #15803d; color: #bbf7d0; }
+    .seg-yellow { background: #b45309; color: #fde68a; }
+
+    .alloc-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* ── Market cycle ── */
+    .cycle-wrap {
+      display: flex;
+      gap: 0;
+    }
+
+    .cycle-phase {
+      flex: 1;
+      text-align: center;
+      padding: 10px 6px;
+      border-right: 1px solid #1e2a45;
+    }
+
+    .cycle-phase:last-child { border-right: none; }
+
+    .cycle-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .cycle-action {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .bear  { color: #f87171; }
+    .bull  { color: #4ade80; }
+    .early { color: #fbbf24; }
+    .peak  { color: #f97316; }
+
+    /* ── Key principles ── */
+    .principle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .principle:last-child { margin-bottom: 0; }
+
+    .principle .checkmark {
+      color: #22c55e;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .principle p { color: #cbd5e1; line-height: 1.5; }
+
+    .principle p strong { color: #f1f5f9; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      background: #0a0e1a;
+      border-top: 1px solid #1e2a45;
+      padding: 12px 32px;
+      font-size: 10px;
+      color: #475569;
+      line-height: 1.6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .disclaimer a {
+      color: #22c55e;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── Divider label ── */
+    .section-label {
+      background: #0d1424;
+      border-top: 1px solid #1e2a45;
+      padding: 8px 22px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <div class="header-left">
+      <h1><span>Yield</span>School</h1>
+      <p>Investment Strategy · One-Page Reference</p>
+    </div>
+    <div class="tagline">
+      <strong>Primary Markets. Consistent Yield. Cycle-Proof Growth.</strong><br>
+      The Crypto Native Protocol for serious investors.
+    </div>
+  </div>
+
+  <!-- ── ROW 1: Three Pillars | Yield Targets | 4-Step Process ── -->
+  <div class="grid">
+
+    <!-- Pillar 1 -->
+    <div class="card">
+      <h2><span class="icon">🏛</span> The Three Pillars</h2>
+
+      <div class="pillar">
+        <div class="pillar-num">1</div>
+        <div class="pillar-body">
+          <strong>Primary Market Access</strong>
+          <p>Direct entry to high-yield assets 60–90% cheaper, months before exchange listings. Skip middlemen.</p>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">2</div>
+        <div class="pillar-body">
+          <strong>Crypto-Native Research</strong>
+          <p>16-person in-house team filters 5,000+ daily token launches. Focus on Privacy, AI, L1/L2 sectors.</p>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">3</div>
+        <div class="pillar-body">
+          <strong>White-Glove Mentoring</strong>
+          <p>Dedicated 1-on-1 consultant. Weekly action plans: allocations, profit-taking, and rebalancing.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yield Targets -->
+    <div class="card">
+      <h2><span class="icon">📈</span> Yield Targets by Strategy</h2>
+
+      <div class="yield-row">
+        <span class="label">Conservative Staking / Lending</span>
+        <span class="yield-badge badge-blue">5–10% APY</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Active DeFi / Yield Farming</span>
+        <span class="yield-badge badge-green">20–50% APY</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Primary Market Entry (early-stage)</span>
+        <span class="yield-badge badge-yellow">60–90% discount</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Blue-Chip BTC / ETH Allocation</span>
+        <span class="yield-badge badge-blue">Core Hold</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Protocol Fee / Incentive Rewards</span>
+        <span class="yield-badge badge-green">Passive Cashflow</span>
+      </div>
+
+      <p style="font-size:10.5px; color:#475569; margin-top:12px; line-height:1.5;">
+        ⚠ Yields vary with market conditions. Past performance ≠ future results.
+      </p>
+    </div>
+
+    <!-- 4-Step Process -->
+    <div class="card">
+      <h2><span class="icon">🔄</span> 4-Step Implementation</h2>
+
+      <div class="step">
+        <div class="step-dot">1</div>
+        <div class="step-text">
+          <strong>Asset Audit</strong>
+          <p>Review current holdings, concentration risk, and liquid capital available for deployment.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-dot">2</div>
+        <div class="step-text">
+          <strong>Structured Entry</strong>
+          <p>Step-by-step onboarding into primary markets with consultant oversight.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-dot">3</div>
+        <div class="step-text">
+          <strong>Ongoing Monitoring</strong>
+          <p>50+ hours of weekly research distilled into actionable weekly guidance.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-dot">4</div>
+        <div class="step-text">
+          <strong>Profit-Taking & Rebalance</strong>
+          <p>Systematic exit planning and reinvestment across market cycles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Portfolio Construction & Market Cycle Playbook</div>
+
+  <!-- ── ROW 2: Portfolio Allocation | Market Cycle ── -->
+  <div class="grid-wide">
+
+    <!-- Portfolio Allocation -->
+    <div class="card">
+      <h2><span class="icon">🥧</span> Portfolio Allocation Model</h2>
+
+      <div class="alloc-bar">
+        <div class="alloc-segment seg-blue" style="width:50%;">50% Blue Chip</div>
+        <div class="alloc-segment seg-green" style="width:30%;">30% Yield</div>
+        <div class="alloc-segment seg-yellow" style="width:20%;">20% Primary</div>
+      </div>
+
+      <div class="alloc-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#1d4ed8;"></div>
+          <span><strong style="color:#bfdbfe;">50% Blue Chip</strong> — BTC, ETH core hold</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#15803d;"></div>
+          <span><strong style="color:#4ade80;">30% DeFi Yield</strong> — Staking, farming, protocol fees</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#b45309;"></div>
+          <span><strong style="color:#fde68a;">20% Primary Market</strong> — Early-stage, high-upside</span>
+        </div>
+      </div>
+
+      <p style="font-size:11px; color:#475569; margin-top:12px; line-height:1.5;">
+        Conservative baseline: <strong style="color:#94a3b8;">80% blue chip / 20% primary</strong>. Adjust ratio based on cycle phase and risk tolerance.
+      </p>
+    </div>
+
+    <!-- Market Cycle Playbook -->
+    <div class="card">
+      <h2><span class="icon">🔁</span> Market Cycle Playbook</h2>
+
+      <div class="cycle-wrap">
+        <div class="cycle-phase">
+          <div class="cycle-label bear">Bear Market</div>
+          <div class="cycle-action">Earn yield<br>regardless of<br>price direction.<br>Accumulate primary<br>market assets cheap.</div>
+        </div>
+        <div class="cycle-phase">
+          <div class="cycle-label early">Early Bull</div>
+          <div class="cycle-action">Deploy yield<br>earnings into<br>growth positions.<br>Increase primary<br>market exposure.</div>
+        </div>
+        <div class="cycle-phase">
+          <div class="cycle-label bull">Bull Peak</div>
+          <div class="cycle-action">Take profits<br>systematically.<br>Rotate back to<br>yield strategies<br>and blue chips.</div>
+        </div>
+        <div class="cycle-phase">
+          <div class="cycle-label peak">Distribution</div>
+          <div class="cycle-action">Reduce risk.<br>Lock in gains.<br>Increase stablecoin<br>yield positions.<br>Prepare for next<br>bear cycle.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">DeFi Tools, Key Principles & Target Investor Profile</div>
+
+  <!-- ── ROW 3: DeFi Stack | Principles | Who It's For ── -->
+  <div class="grid">
+
+    <!-- DeFi Stack -->
+    <div class="card">
+      <h2><span class="icon">⚙️</span> DeFi Stack &amp; Focus Sectors</h2>
+
+      <p style="font-size:11px; color:#64748b; margin-bottom:10px;">Primary market research filters across:</p>
+
+      <div class="chip-wrap">
+        <span class="chip">Layer 1 Protocols</span>
+        <span class="chip">Layer 2 Scaling</span>
+        <span class="chip">Decentralized Exchanges</span>
+        <span class="chip">Staking</span>
+        <span class="chip">Yield Farming</span>
+        <span class="chip">Privacy</span>
+        <span class="chip">AI / DePIN</span>
+        <span class="chip">Protocol Fees</span>
+        <span class="chip">On-Chain Analytics</span>
+        <span class="chip">Token Economics</span>
+        <span class="chip">Early-Stage Assets</span>
+        <span class="chip">DeFi Lending</span>
+      </div>
+
+      <p style="font-size:11px; color:#475569; margin-top:12px;">
+        Think like an <strong style="color:#94a3b8;">angel investor</strong>, not a day trader.<br>
+        Target: software businesses built on blockchain.
+      </p>
+    </div>
+
+    <!-- Key Principles -->
+    <div class="card">
+      <h2><span class="icon">📌</span> Core Principles</h2>
+
+      <div class="principle">
+        <span class="checkmark">✓</span>
+        <p><strong>Primary over secondary.</strong> Avoid buying late on Coinbase. Access assets before retail crowds at 60–90% discounts.</p>
+      </div>
+      <div class="principle">
+        <span class="checkmark">✓</span>
+        <p><strong>Yield first.</strong> Generate cashflow in all conditions. Reinvest into growth during bull markets.</p>
+      </div>
+      <div class="principle">
+        <span class="checkmark">✓</span>
+        <p><strong>Cycle awareness.</strong> Strategy adapts across bear, early bull, peak, and distribution phases.</p>
+      </div>
+      <div class="principle">
+        <span class="checkmark">✓</span>
+        <p><strong>Investor, not speculator.</strong> Avoid meme coins, NFT speculation, and day trading. Focus on fundamentals.</p>
+      </div>
+      <div class="principle">
+        <span class="checkmark">✓</span>
+        <p><strong>Decisions stay yours.</strong> Research and frameworks provided; never a managed fund.</p>
+      </div>
+    </div>
+
+    <!-- Who It's For -->
+    <div class="card">
+      <h2><span class="icon">🎯</span> Ideal Investor Profile</h2>
+
+      <div class="yield-row">
+        <span class="label">Age Range</span>
+        <span class="yield-badge badge-blue">35 – 65</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Deployable Capital</span>
+        <span class="yield-badge badge-green">$50K+</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Background</span>
+        <span style="font-size:11.5px; color:#94a3b8;">Professional / Entrepreneur</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Crypto Experience</span>
+        <span style="font-size:11.5px; color:#94a3b8;">Beginner to Intermediate</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Goal</span>
+        <span style="font-size:11.5px; color:#94a3b8;">Cashflow + Long-term Growth</span>
+      </div>
+      <div class="yield-row">
+        <span class="label">Time Horizon</span>
+        <span class="yield-badge badge-yellow">Full Market Cycle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER / DISCLAIMER ── -->
+  <div class="disclaimer">
+    <div>
+      ⚠ <strong>Disclaimer:</strong> This cheatsheet is for educational reference only and does not constitute financial or investment advice.
+      Crypto investments carry significant risk. Past performance is not indicative of future results.
+      Always conduct your own due diligence before making any investment decisions.
+    </div>
+    <a href="https://yieldschool.com" target="_blank">yieldschool.com →</a>
+  </div>
+
+</div>
+</body>
+</html>
